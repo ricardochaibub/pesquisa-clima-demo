@@ -295,14 +295,14 @@ function conteudoDoPasso(atual) {
         `Esta é a pesquisa de clima e cultura da ${cfg.empresa}. ${cfg.objetivo}`),
       h('div', { class: 'fatos' },
         h('span', { class: 'fato' }, icone('relogio'), cfg.tempo_estimado),
-        h('span', { class: 'fato' }, icone('calendario'), `Aberta até ${dataPorExtenso(cfg.fechamento)}`)),
+        h('span', { class: 'fato' }, icone('calendario'),
+          h('strong', { class: 'fato-forte' }, `Aberta até ${dataPorExtenso(cfg.fechamento)}`))),
       h('section', { class: 'cartao' },
         h('h2', null, 'Como funciona'),
         h('ul', { class: 'lista' },
           itemLista('sim', 'sim', 'Não existe resposta certa ou errada.', 'Vale o que você vive no dia a dia.'),
           itemLista('sim', 'sim', 'Críticas são bem-vindas.', 'É para ouvir o que incomoda que esta pesquisa existe.'),
-          itemLista('sim', 'sim', 'Palavras e notas de 1 a 5 são obrigatórias.', 'O restante (recomendação, comentários e perfil) você responde se quiser.'),
-          itemLista('sim', 'sim', 'Você vai ver o resultado.', `Os resultados consolidados serão compartilhados com todo mundo até ${dataPorExtenso(cfg.devolutiva)}.`))),
+          itemLista('sim', 'sim', 'Palavras e notas de 1 a 5 são obrigatórias.', 'O restante (recomendação, comentários e perfil) você responde se quiser.'))),
       h('section', { class: 'cartao' },
         h('h2', null, 'A pesquisa é anônima'),
         h('p', null, 'Não tem login, nome nem e-mail, e o link é o mesmo para todo mundo. O sistema não guarda IP, horário nem dados do seu aparelho.'),
@@ -485,7 +485,7 @@ function mostrarFimDemo() {
     nomeIcone: 'sim',
     titulo: 'Fim da demonstração.',
     paragrafos: [
-      'Nada foi enviado nem guardado. Na pesquisa de verdade, aqui aparece o agradecimento e a data em que os resultados serão compartilhados.',
+      'Nada foi enviado nem guardado. Na pesquisa de verdade, aqui aparece o agradecimento.',
     ],
     extra: [
       h('div', { class: 'navegacao' },
@@ -512,14 +512,6 @@ function mostrarFim() {
     paragrafos: [
       'Ela foi registrada de forma anônima.',
     ],
-    extra: [
-      h('section', { class: 'cartao' },
-        h('h2', null, 'E agora?'),
-        h('p', null, h('strong', null, `Até ${dataPorExtenso(cfg.devolutiva)}`),
-          ', os resultados consolidados serão compartilhados com todo mundo.'),
-        h('p', null, cfg.objetivo),
-        h('p', null, `A pesquisa fica aberta até ${dataPorExtenso(cfg.fechamento)}. Se puder, lembre quem ainda não respondeu: quanto mais gente participa, mais fiel fica o retrato.`)),
-    ],
   });
 }
 
@@ -541,7 +533,7 @@ function mostrarJaRespondeu() {
     nomeIcone: 'sim',
     titulo: 'Você já respondeu por este navegador.',
     paragrafos: [
-      `Obrigado por participar. Os resultados consolidados serão compartilhados com todo mundo até ${dataPorExtenso(cfg.devolutiva)}.`,
+      'Obrigado por participar.',
     ],
     extra,
   });
@@ -561,7 +553,7 @@ function mostrarForaDoPeriodo() {
       nomeIcone: 'calendario',
       titulo: 'A pesquisa já foi encerrada.',
       paragrafos: [
-        `Ela ficou aberta até ${dataPorExtenso(cfg.fechamento)}. Os resultados consolidados serão compartilhados com todo mundo até ${dataPorExtenso(cfg.devolutiva)}.`,
+        `Ela ficou aberta até ${dataPorExtenso(cfg.fechamento)}. Obrigado a quem participou.`,
       ],
     });
   }

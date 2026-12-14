@@ -183,6 +183,7 @@ h1:focus { outline: none; }
   flex-wrap: wrap;
   gap: 8px;
 }
+.fato-forte { font-weight: 800; color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; }
 .fato {
   display: inline-flex;
   align-items: center;
